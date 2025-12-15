@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stock Broker Client Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="login-screen" class="card">
+      <h2>Login</h2>
+      <form id="login-form">
+        <input id="email" type="email" placeholder="you@example.com" required />
+        <button type="submit">Enter Dashboard</button>
+      </form>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <header class="topbar">
+        <h2>Dashboard</h2>
+        <div class="user">Logged in as <strong id="user-email"></strong></div>
+      </header>
+
+      <section class="controls card">
+        <h3>Available Stocks</h3>
+        <div id="tickers" class="tickers"></div>
+        <p class="hint">Click a ticker to toggle subscription. Prices update every second.</p>
+      </section>
+
+      <section class="subscriptions card">
+        <h3>Your Subscriptions</h3>
+        <div id="subs-grid" class="grid"></div>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
